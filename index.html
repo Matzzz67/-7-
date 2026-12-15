@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Матвей Филиппов | Личный сайт</title>
+    <style>
+        /* --- БАЗОВЫЕ НАСТРОЙКИ --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+        }
+
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #38bdf8;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .info-card {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .info-card p {
+            margin-bottom: 15px;
+        }
+        .info-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .sub-title {
+            font-size: 1.5rem;
+            color: #38bdf8;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-left: 4px solid #38bdf8;
+            padding-left: 15px;
+        }
+
+        /* --- СЕТКА ДЛЯ ДЕТСТВА (4 фото в ряд) --- */
+        .gallery-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-grid-4 .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            background-color: #1e293b;
+        }
+
+        .gallery-grid-4 .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        /* --- СПЕЦИАЛЬНЫЕ СЕТКИ ДЛЯ НЫНЕШНИХ ГОДОВ (3x3) --- */
+        .gallery-vertical {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .gallery-horizontal {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .gallery-vertical .gallery-item,
+        .gallery-horizontal .gallery-item {
+            height: 100%; 
+            min-height: 250px; 
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            background-color: #1e293b;
+        }
+
+        .gallery-vertical img,
+        .gallery-horizontal img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: #020617;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .socials {
+            margin-bottom: 20px;
+        }
+
+        .socials a {
+            display: inline-block;
+            margin: 0 10px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .socials a:hover {
+            color: #38bdf8;
+        }
+
+        .footer-contacts a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        /* --- АДАПТИВНОСТЬ --- */
+        @media (max-width: 900px) {
+            .gallery-grid-4,
+            .gallery-vertical,
+            .gallery-horizontal {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            nav { flex-direction: column; gap: 15px; }
+            .nav-links { gap: 10px; font-size: 14px; }
+            section { padding: 60px 20px; }
+            
+            .gallery-grid-4,
+            .gallery-vertical,
+            .gallery-horizontal {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">M.Filippov</a>
+            <div class="nav-links">
+                <a href="#about">Обо мне</a>
+                <a href="#hobbies">Увлечения</a>
+                <a href="#growing">Взросление</a>
+                <a href="#goals">Цели</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="hero" id="home">
+        <h1>Привет, я <span class="gradient-text">Матвей</span></h1>
+        <p>Студент 1 курса ГУАПа по направлению «Программная инженерия». Делаю первые шаги в веб-разработке.</p>
+        <a href="#about" class="btn">Узнать обо мне</a>
+    </div>
+
+    <section id="about">
+        <h2 class="section-title">Обо мне</h2>
+        <div class="info-card">
+            <p>Меня зовут Матвей Филиппов, я учусь на первом курсе ГУАПа на направлении «Программная инженерия». Сейчас я активно изучаю C/C++, стараюсь делать адаптивные сайты, которые удобно смотреть с телефона. Этот сайт просто обо мне и моей жизни.</p>
+            <p>Побывал в таких странах как: Германия (Ротвайль, Гамбург), Швейцария (Цюрих), Италия (Венеция, Пезаро), Испания (Барселона), Франция, Хакассия.</p>
+        </div>
+    </section>
+
+    <section id="hobbies">
+        <h2 class="section-title">Мои увлечения</h2>
+        <div class="info-card">
+            <p>Я увлекаюсь киберспортом и просто спортом. Я 10 лет занимался футболом в ФК «Динамо» и некоторое время являлся капитаном команды. Также я умею играть в хоккей, волейбол и баскетбол. Таким образом, моим хобби, увлечением, родом деятельности и так далее можно назвать «спорт».</p>
+        </div>
+    </section>
+
+    <section id="growing">
+        <h2 class="section-title">Мое взросление</h2>
+        <p style="text-align: center; color: #94a3b8; margin-bottom: 30px;">Фотографии разных лет — от детства до сегодняшнего дня.</p>
+        
+        <!-- Блок: Детство (4 фото) -->
+        <div class="sub-title">Детство</div>
+        <div class="gallery-grid-4">
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/9HV37Jkf/Lv-Oj-Tc-ZQc-Mr-Yw-Fd-1q-SFir-S0-Md2-Mj5yoj17-GHq-Upf-ZGXay-M1-Imc-MVuw-A3f-Ptw-KW3-ICKAm-ERUc-Kq-FOff-Lh.jpg" alt="Детство 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/39fRYPQY/r-MRMZ8m-Pmegbr-I38-Gqtn55-YUVhb0-Ynz1d2g-R44v3v9-AUE-LL0e5-W-wb-FCIg6uo-My-RNb7-Qrc-JW79-Dz-K0-Rg-JDUy0h3.jpg" alt="Детство 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/d0CVyNqQ/y-ZIHM8o-XAp-JEKOK0-Hb1-BXpumu-JPEHBq-Fpq-Jpjib-HQUNz-OYKy-Ws-Y8-Ow-Yn-QFt-A6-Z9-Ij-WTg-RSaq5-VVw-ARq-LCT.jpg" alt="Детство 3">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/GQQmdbvy/image.jpg" alt="Детство 4">
+            </div>
+        </div>
+
+        <!-- Блок: Отрочество (4 фото) -->
+        <div class="sub-title">Отрочество</div>
+        <div class="gallery-grid-4">
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/Ng2wvzCk/3-Ys2-ZS1-UXWCEFSk-SLLTSs3zgwl-K3-FLv-AIn-Bbz-AMrlg0d-Lh1-Z4-IRl-Kkpw-O0-FFRpxrq23-Zp-ML4-G9-Hvyf94c1-Hzg-Ll.jpg" alt="Отрочество 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/0y8b8b3P/f3s-Ex-Ffi-ZEk-Sy-QPNZENsbs-L0sq-HYk7dy5-Zx-O76-O8m-Fp-Pe1-JU7a1-JCWq-Nyti-OYz7-Je-Ij-HBk-Ada-JWo-ZRmbyg.jpg" alt="Отрочество 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/PZx6hvNh/s-JAYZ-Kd3-Wznp-Uc-Hi9-Lz-Wv7-Xc-Movlj-Sm-YJWMIqug-Gdr-Mr-P6m-FIyi-Rv-i-QZq-YR-x-Dkl7ndh-Gs-HUif9mn-SFV.jpg" alt="Отрочество 3">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/67xxzsVY/v-ITbn-EZ7gge-L5q-WPl-A-u3no-IEf-Yo-im-Eyw-Nzn-Z7cgx8-Da-Deve3-Sz-CXCqtfcl2-C34ge-Usv-TJQYjj-EO9d3c7-PAe.jpg" alt="Отрочество 4">
+            </div>
+        </div>
+
+        <!-- Блок: Нынешние годы (6 фото) -->
+        <div class="sub-title">Нынешние годы</div>
+        
+        <div class="gallery-vertical">
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/XZvknT9p/BKI2lrs-QRq-Pol-M6-Kt-Xf-a-REjx-GHgq5-E-ah55tp4-VHohi-xmv713-Ni-Opk9r-L3-H1-Uq4-YY1-CAnnx-WIll-WTMmii-HGnn-O.jpg" alt="Сейчас 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/Vcmx8k0r/c-jlq-UDG-dm-QGBpzlg4-R4b9d5gf9-E5-NBh0-VWo-Um-Dj-Vj078s-Uyvn-Rsm-RGu-Jyu3-ZPTX3l68-NSr-Qy-GMyw-CGBrw.jpg" alt="Сейчас 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/0yg8Hp27/i-RNce-Cy-XHSe-WQWI4g83-s-IH2ti-U-Jl3p-Oyr-8-Ypii-Byl0wev-Pxao7d-UNVjtbt-R2-v1-UWRr-Co-U-Ho-Ou-Rj0j-Xh.jpg" alt="Сейчас 3">
+            </div>
+        </div>
+
+        <div class="gallery-horizontal">
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/0pzTtcGQ/x3y-Ei-NIy67c-Sab-Zzj-NDQnfmaby-7-KFW2nv-1tj-Nin-Ge-Ts-Mgr-UNP-Kqe8-JFfvo-GWS8r-J5h6-Yi-Tdc-Liz-2p-Eq-V.jpg" alt="Сейчас 4">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/4wmWb3kr/w9k-E7o-Pss4-ZASE2-V-AFh1-FA9z-N9ia4-SKBn2-HGAqgs53-AQUl07q4d0tsvrz-EQu2tkk61-I-b-Tv-Da-Ydv0-St-B7xocrr-Im-Q.jpg" alt="Сейчас 5">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.ibb.co/TBLdNHv8/YKq36-bar-Zs3txk-ZVCxe5um-IAM5-DBCa-GKj-W4l81-Uwt-Aj-ZXWH6n-UURXOe-P-4-Sp-H-Mt-Au-Sc6-Miq6q7f-RNtcy-Er-U.jpg" alt="Сейчас 6">
+            </div>
+        </div>
+    </section>
+
+    <section id="goals">
+        <h2 class="section-title">Мои цели в жизни</h2>
+        <div class="info-card">
+            <p>Вообще, я очень хочу в будущем создавать свои видеоигры и строить на этом свою карьеру. Но для реализации этих целей мне нужно пройти ОГРОМНЫЙ путь, но я уверен, что у меня все получится!</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="socials">
+            <a href="https://t.me/mmmatveyka" target="_blank">Telegram</a>
+            <a href="https://vk.ru/mmmatveyka" target="_blank">ВКонтакте</a>
+        </div>
+        <p class="footer-contacts">
+            <a href="tel:+79136671681">+7 (913) 667-16-81</a> | 
+            <a href="mailto:matvey.filippov@example.com">matvey.filippov@example.com</a>
+        </p>
+        <p style="margin-top: 20px; color: #64748b; font-size: 14px;">&copy; 2026 Матвей Филиппов. Все права защищены.</p>
+    </footer>
+
+</body>
+</html>
